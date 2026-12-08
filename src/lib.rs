@@ -5,7 +5,7 @@ use std::rc::Rc;
 use core::cell::RefCell;
 
 use aya_poker::base::ParseError;
-use rand::Rng;
+use rand::RngExt;
 use clap::Parser;
 use aya_poker::base::Hand as AyaHand;
 use aya_poker::base::Card as AyaCard;
@@ -299,9 +299,9 @@ impl Deck {
         self.cards
     }
     pub fn shuffle(&mut self) {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         for i in (1..self.cards.len()).rev() {
-            let j = rng.gen_range(0..i + 1);
+            let j = rng.random_range(0..i + 1);
             self.cards.swap(i, j);
         }
     }

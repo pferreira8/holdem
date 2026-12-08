@@ -4,7 +4,7 @@ use iced::widget::{checkbox, column, container, Svg, svg, row, Row, button, Chec
 use iced::{Element, Length, Sandbox, Settings};
 #[allow(unused_imports)]
 use holdem::{Game, Player, Hand, GameMaster};
-use iced_winit::core::svg::Handle;
+use iced::widget::svg::Handle;
 
 
 
